@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="HMS Test Suite" parallel="tests" thread-count="3">
+    
+    <parameter name="browser" value="chrome"/>
+    <parameter name="headless" value="true"/>
+    
+    <test name="Authentication Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.AuthenticationTests"/>
+        </classes>
+    </test>
+    
+    <test name="Admin Module Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.AdminTests"/>
+        </classes>
+    </test>
+    
+    <test name="Doctor Module Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.DoctorTests"/>
+        </classes>
+    </test>
+    
+    <test name="Patient Module Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.PatientTests"/>
+        </classes>
+    </test>
+    
+    <test name="Security Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.SecurityTests"/>
+        </classes>
+    </test>
+    
+    <test name="UI Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.UITests"/>
+        </classes>
+    </test>
+    
+    <test name="Nurse Module Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.NurseTests"/>
+        </classes>
+    </test>
+    
+    <test name="Receptionist Module Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.ReceptionistTests"/>
+        </classes>
+    </test>
+    
+    <test name="E2E Workflow Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.E2EWorkflowTests"/>
+        </classes>
+    </test>
+    
+    <test name="Integration Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.IntegrationTests"/>
+        </classes>
+    </test>
+    
+    <test name="Performance Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.PerformanceTests"/>
+        </classes>
+    </test>
+    
+    <test name="Cross-Browser Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.CrossBrowserTests"/>
+        </classes>
+    </test>
+    
+    <test name="Accessibility Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.AccessibilityTests"/>
+        </classes>
+    </test>
+    
+    <test name="Visual Testing Demo" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.VisualTestingDemo"/>
+        </classes>
+    </test>
+    
+</suite>
