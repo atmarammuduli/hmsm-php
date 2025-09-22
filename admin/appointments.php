@@ -10,7 +10,7 @@ if (!isLoggedIn() || !hasRole('admin')) {
 
 require_once '../includes/header.php';
 
-$page_title = 'Appointment Management';
+$page_title = 'Appointments';
 
 $pdo = getDB();
 
@@ -170,7 +170,7 @@ $appointments = $stmt->fetchAll();
 <div class="row mb-4">
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center">
-            <h1 class="h3 mb-0">Appointment Management</h1>
+            <h1 class="h3 mb-0">Appointments</h1>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAppointmentModal">
                 <i class="fas fa-plus me-2"></i>Schedule Appointment
             </button>

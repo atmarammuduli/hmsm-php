@@ -190,99 +190,99 @@ if (!isLoggedIn()) {
             
             <nav class="nav flex-column">
                 <?php if (hasRole('admin')): ?>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="admin/dashboard.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="/admin/dashboard.php">
                         <i class="fas fa-tachometer-alt"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="admin/patients.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="/admin/patients.php">
                         <i class="fas fa-users"></i>
                         <span>Patients</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'doctors.php' ? 'active' : ''; ?>" href="admin/doctors.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'doctors.php' ? 'active' : ''; ?>" href="/admin/doctors.php">
                         <i class="fas fa-user-md"></i>
                         <span>Doctors</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="admin/appointments.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="/admin/appointments.php">
                         <i class="fas fa-calendar-check"></i>
                         <span>Appointments</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'billing.php' ? 'active' : ''; ?>" href="admin/billing.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'billing.php' ? 'active' : ''; ?>" href="/admin/billing.php">
                         <i class="fas fa-receipt"></i>
                         <span>Billing</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'pharmacy.php' ? 'active' : ''; ?>" href="admin/pharmacy.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'pharmacy.php' ? 'active' : ''; ?>" href="/admin/pharmacy.php">
                         <i class="fas fa-pills"></i>
                         <span>Pharmacy</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'reports.php' ? 'active' : ''; ?>" href="admin/reports.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'reports.php' ? 'active' : ''; ?>" href="/admin/reports.php">
                         <i class="fas fa-chart-bar"></i>
                         <span>Reports</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'settings.php' ? 'active' : ''; ?>" href="admin/settings.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'settings.php' ? 'active' : ''; ?>" href="/admin/settings.php">
                         <i class="fas fa-cog"></i>
                         <span>Settings</span>
                     </a>
                 <?php elseif (hasRole('doctor')): ?>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="doctor/dashboard.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="/doctor/dashboard.php">
                         <i class="fas fa-tachometer-alt"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="doctor/appointments.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="/doctor/appointments.php">
                         <i class="fas fa-calendar-check"></i>
                         <span>Appointments</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="doctor/patients.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="/doctor/patients.php">
                         <i class="fas fa-users"></i>
                         <span>My Patients</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'medical_records.php' ? 'active' : ''; ?>" href="doctor/medical_records.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'medical_records.php' ? 'active' : ''; ?>" href="/doctor/medical_records.php">
                         <i class="fas fa-file-medical"></i>
                         <span>Medical Records</span>
                     </a>
                 <?php elseif (hasRole('nurse')): ?>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="nurse/dashboard.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="/nurse/dashboard.php">
                         <i class="fas fa-tachometer-alt"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="nurse/patients.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="/nurse/patients.php">
                         <i class="fas fa-users"></i>
                         <span>Patients</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'vitals.php' ? 'active' : ''; ?>" href="nurse/vitals.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'vitals.php' ? 'active' : ''; ?>" href="/nurse/vitals.php">
                         <i class="fas fa-heartbeat"></i>
                         <span>Vital Signs</span>
                     </a>
                 <?php elseif (hasRole('receptionist')): ?>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="receptionist/dashboard.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="/receptionist/dashboard.php">
                         <i class="fas fa-tachometer-alt"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="receptionist/patients.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'patients.php' ? 'active' : ''; ?>" href="/receptionist/patients.php">
                         <i class="fas fa-users"></i>
                         <span>Patients</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="receptionist/appointments.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="/receptionist/appointments.php">
                         <i class="fas fa-calendar-check"></i>
                         <span>Appointments</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'billing.php' ? 'active' : ''; ?>" href="receptionist/billing.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'billing.php' ? 'active' : ''; ?>" href="/receptionist/billing.php">
                         <i class="fas fa-receipt"></i>
                         <span>Billing</span>
                     </a>
                 <?php elseif (hasRole('patient')): ?>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="patient/dashboard.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="/patient/dashboard.php">
                         <i class="fas fa-tachometer-alt"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="patient/appointments.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'appointments.php' ? 'active' : ''; ?>" href="/patient/appointments.php">
                         <i class="fas fa-calendar-check"></i>
                         <span>My Appointments</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'medical_records.php' ? 'active' : ''; ?>" href="patient/medical_records.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'medical_records.php' ? 'active' : ''; ?>" href="/patient/medical_records.php">
                         <i class="fas fa-file-medical"></i>
                         <span>Medical Records</span>
                     </a>
-                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'billing.php' ? 'active' : ''; ?>" href="patient/billing.php">
+                    <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'billing.php' ? 'active' : ''; ?>" href="/patient/billing.php">
                         <i class="fas fa-receipt"></i>
                         <span>Bills</span>
                     </a>
@@ -308,10 +308,10 @@ if (!isLoggedIn()) {
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="profile.php"><i class="fas fa-user me-2"></i>Profile</a></li>
-                            <li><a class="dropdown-item" href="settings.php"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><a class="dropdown-item" href="/profile.php"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="/settings.php"><i class="fas fa-cog me-2"></i>Settings</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            <li><a class="dropdown-item text-danger" href="/logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                         </ul>
                     </div>
                 </div>

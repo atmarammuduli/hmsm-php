@@ -10,7 +10,7 @@ if (!isLoggedIn() || !hasRole('admin')) {
 
 require_once '../includes/header.php';
 
-$page_title = 'Doctor Management';
+$page_title = 'Doctors';
 
 $pdo = getDB();
 
@@ -172,7 +172,7 @@ $doctors = $stmt->fetchAll();
 <div class="row mb-4">
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center">
-            <h1 class="h3 mb-0">Doctor Management</h1>
+            <h1 class="h3 mb-0">Doctors</h1>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDoctorModal">
                 <i class="fas fa-plus me-2"></i>Add New Doctor
             </button>
