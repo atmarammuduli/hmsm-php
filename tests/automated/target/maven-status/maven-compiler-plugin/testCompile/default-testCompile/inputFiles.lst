@@ -1,4 +1,5 @@
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/AdminTests.java
+/Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/pages/DoctorDashboardPage.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/pages/LoginPage.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/UITests.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/E2EWorkflowTests.java
@@ -10,7 +11,9 @@
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/ReceptionistTests.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/AccessibilityTests.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/utils/BaseTest.java
+/Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/pages/PatientDashboardPage.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/pages/PatientsPage.java
+/Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/ComprehensiveFlowTests.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/pages/AdminDashboardPage.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/PerformanceTests.java
 /Users/princearyavkantan/Projects/hmsm-php/tests/automated/src/test/java/com/hms/tests/testcases/PatientTests.java

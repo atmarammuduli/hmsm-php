@@ -15,7 +15,22 @@ echo ""
 # Change to the test directory
 cd /Users/princearyavkantan/Projects/hmsm-php/tests/automated
 
+# Create backup of target directory before each run
+echo "📦 Creating backup of target directory..."
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+if [ -d "target" ]; then
+    cp -r target "target_backup_$TIMESTAMP"
+    echo "✅ Backup created: target_backup_$TIMESTAMP"
+else
+    echo "ℹ️  No existing target directory to backup"
+fi
+echo ""
+
 # Run comprehensive visual tests
+echo "🔍 Running Comprehensive Flow Tests..."
+mvn test -Dtest=ComprehensiveFlowTests -Dheadless=false
+
+echo ""
 echo "🔍 Running Visual Testing Demo..."
 mvn test -Dtest=VisualTestingDemo -Dheadless=false
 

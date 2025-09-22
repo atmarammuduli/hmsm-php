@@ -324,4 +324,37 @@ public class BaseTest {
             System.err.println("❌ " + testName + " - FAILED: " + details);
         }
     }
+    
+    // Comprehensive element verification for debugging
+    protected void verifyPageElements(String pageName, org.openqa.selenium.By[] locators, String[] elementNames) {
+        System.out.println("🔍 Verifying " + pageName + " elements...");
+        boolean allElementsPresent = true;
+        
+        for (int i = 0; i < locators.length; i++) {
+            boolean elementPresent = verifyElementPresent(locators[i], elementNames[i]);
+            if (!elementPresent) {
+                allElementsPresent = false;
+            }
+        }
+        
+        if (allElementsPresent) {
+            System.out.println("✅ All " + pageName + " elements verified successfully");
+        } else {
+            System.err.println("❌ Some " + pageName + " elements are missing");
+        }
+    }
+    
+    // Method to capture page source for debugging
+    protected void capturePageSource(String testName) {
+        try {
+            String pageSource = driver.getPageSource();
+            String timestamp = new java.text.SimpleDateFormat("yyyyMMdd_HHmmss").format(new java.util.Date());
+            String fileName = testName + "_page_source_" + timestamp + ".html";
+            java.nio.file.Files.write(java.nio.file.Paths.get("target/screenshots/" + fileName), 
+                                    pageSource.getBytes());
+            System.out.println("📄 Page source captured: " + fileName);
+        } catch (Exception e) {
+            System.err.println("Failed to capture page source: " + e.getMessage());
+        }
+    }
 }

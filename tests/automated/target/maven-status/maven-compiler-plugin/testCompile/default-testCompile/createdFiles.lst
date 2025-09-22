@@ -1,6 +1,7 @@
 com/hms/tests/testcases/AdminTests.class
 com/hms/tests/testcases/ReceptionistTests.class
 com/hms/tests/testcases/CrossBrowserTests.class
+com/hms/tests/testcases/ComprehensiveFlowTests.class
 com/hms/tests/testcases/AccessibilityTests.class
 com/hms/tests/testcases/NurseTests.class
 com/hms/tests/testcases/IntegrationTests.class
@@ -13,6 +14,8 @@ com/hms/tests/testcases/AuthenticationTests.class
 com/hms/tests/testcases/PatientTests.class
 com/hms/tests/testcases/UITests.class
 com/hms/tests/testcases/DoctorTests.class
+com/hms/tests/pages/PatientDashboardPage.class
+com/hms/tests/pages/DoctorDashboardPage.class
 com/hms/tests/utils/BaseTest.class
 com/hms/tests/testcases/SecurityTests.class
 com/hms/tests/testcases/VisualTestingDemo.class

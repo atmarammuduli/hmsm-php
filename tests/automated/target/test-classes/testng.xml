@@ -83,6 +83,12 @@
         </classes>
     </test>
     
+    <test name="Comprehensive Flow Tests" preserve-order="true">
+        <classes>
+            <class name="com.hms.tests.testcases.ComprehensiveFlowTests"/>
+        </classes>
+    </test>
+    
     <test name="Visual Testing Demo" preserve-order="true">
         <classes>
             <class name="com.hms.tests.testcases.VisualTestingDemo"/>
