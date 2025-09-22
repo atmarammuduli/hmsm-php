@@ -133,9 +133,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <div class="text-center mt-4">
                             <small class="text-muted">
                                 Demo Credentials:<br>
-                                Admin: admin@hospital.com / admin123<br>
-                                Doctor: doctor@hospital.com / doctor123<br>
-                                Patient: patient@hospital.com / patient123
+                                Admin: admin@hospital.com / Hosp1tal@123<br>
+                                Doctor: doctor@hospital.com / Hosp1tal@123<br>
+                                Patient: patient@hospital.com / Hosp1tal@123
                             </small>
                         </div>
                     </div>
