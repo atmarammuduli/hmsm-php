@@ -26,7 +26,7 @@ public class AdminTests extends BaseTest {
         
         // Login as admin before each test
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Admin should be logged in before running tests");
     }

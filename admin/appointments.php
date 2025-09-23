@@ -16,6 +16,8 @@ $pdo = getDB();
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $ajaxSuccess = true;
+    $ajaxMessage = '';
     if (isset($_POST['action'])) {
         switch ($_POST['action']) {
             case 'add_appointment':
@@ -47,7 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         logActivity($_SESSION['user_id'], 'Add Appointment', "Added appointment: $appointment_id");
                         setFlashMessage('success', 'Appointment scheduled successfully!');
                     } catch (Exception $e) {
-                        setFlashMessage('error', 'Error scheduling appointment: ' . $e->getMessage());
+                        $ajaxSuccess = false;
+                        $ajaxMessage = 'Error scheduling appointment: ' . $e->getMessage();
+                        setFlashMessage('error', $ajaxMessage);
                     }
                 }
                 break;
@@ -77,7 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Update Appointment', "Updated appointment: $appointment_id");
                     setFlashMessage('success', 'Appointment updated successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error updating appointment: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error updating appointment: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -91,12 +97,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Delete Appointment', "Deleted appointment: $appointment_id");
                     setFlashMessage('success', 'Appointment deleted successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error deleting appointment: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error deleting appointment: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
         }
         
-        redirect('appointments.php');
+        if (isAjaxRequest()) {
+            jsonResponse(['success' => $ajaxSuccess, 'message' => $ajaxMessage, 'redirect' => 'appointments.php']);
+        } else {
+            redirect('appointments.php');
+        }
     }
 }
 

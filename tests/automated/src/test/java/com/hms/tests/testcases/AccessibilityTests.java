@@ -46,7 +46,7 @@ public class AccessibilityTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testScreenReaderCompatibility() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Check for proper heading structure
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
@@ -63,7 +63,7 @@ public class AccessibilityTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testColorContrast() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test color contrast (this would require additional tools in real implementation)
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
@@ -91,7 +91,7 @@ public class AccessibilityTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testAltText() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Check for alt text on images
         String pageSource = driver.getPageSource();
@@ -116,7 +116,7 @@ public class AccessibilityTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testHeadingStructure() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Check for proper heading structure
         String pageSource = driver.getPageSource();
@@ -129,7 +129,7 @@ public class AccessibilityTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testSkipLinks() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Check for skip links
         String pageSource = driver.getPageSource();
@@ -157,7 +157,7 @@ public class AccessibilityTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testTableAccessibility() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Navigate to a page with tables
         adminDashboardPage.clickPatients();

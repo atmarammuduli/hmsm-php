@@ -16,6 +16,8 @@ $pdo = getDB();
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $ajaxSuccess = true;
+    $ajaxMessage = '';
     if (isset($_POST['action'])) {
         switch ($_POST['action']) {
             case 'add_medicine':
@@ -44,7 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Add Medicine', "Added medicine: $name");
                     setFlashMessage('success', 'Medicine added successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error adding medicine: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error adding medicine: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -77,7 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Update Medicine', "Updated medicine: $name");
                     setFlashMessage('success', 'Medicine updated successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error updating medicine: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error updating medicine: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -107,7 +113,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         setFlashMessage('success', 'Stock updated successfully!');
                     }
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error updating stock: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error updating stock: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -130,12 +138,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         setFlashMessage('success', 'Medicine deleted successfully!');
                     }
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error deleting medicine: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error deleting medicine: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
         }
         
-        redirect('pharmacy.php');
+        if (isAjaxRequest()) {
+            jsonResponse(['success' => $ajaxSuccess, 'message' => $ajaxMessage, 'redirect' => 'pharmacy.php']);
+        } else {
+            redirect('pharmacy.php');
+        }
     }
 }
 

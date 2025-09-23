@@ -29,7 +29,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testChromeCompatibility() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Application should work on Chrome browser");
@@ -42,7 +42,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testFirefoxCompatibility() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Application should work on Firefox browser");
@@ -55,7 +55,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testSafariCompatibility() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Application should work on Safari browser");
@@ -68,7 +68,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testEdgeCompatibility() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Application should work on Edge browser");
@@ -84,7 +84,7 @@ public class CrossBrowserTests extends BaseTest {
         driver.manage().window().setSize(new org.openqa.selenium.Dimension(375, 667));
         
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Application should work on mobile browsers");
@@ -98,7 +98,7 @@ public class CrossBrowserTests extends BaseTest {
         driver.manage().window().setSize(new org.openqa.selenium.Dimension(768, 1024));
         
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Application should work on tablet browsers");
@@ -114,7 +114,7 @@ public class CrossBrowserTests extends BaseTest {
         Assert.assertTrue(loginPage.isOnLoginPage(), 
             "Login form should work consistently across browsers");
         
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Form submission should work across browsers");
     }
@@ -124,7 +124,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testCrossBrowserNavigation() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test navigation across browsers
         adminDashboardPage.clickPatients();
@@ -143,7 +143,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testCrossBrowserJavaScript() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test JavaScript functionality
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
@@ -155,7 +155,7 @@ public class CrossBrowserTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testCrossBrowserCSSRendering() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test CSS rendering
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 

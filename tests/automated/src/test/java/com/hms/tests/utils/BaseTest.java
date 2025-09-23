@@ -250,10 +250,17 @@ public class BaseTest {
     protected boolean verifyPageLoaded(String expectedTitle, String expectedUrl) {
         try {
             // Wait for page to load
-            wait.until(webDriver -> 
-                webDriver.getCurrentUrl().contains(expectedUrl) && 
-                webDriver.getTitle().contains(expectedTitle)
-            );
+            wait.until(webDriver -> {
+                String currentUrl = webDriver.getCurrentUrl();
+                String currentTitle = webDriver.getTitle();
+                boolean urlMatches = currentUrl.contains(expectedUrl);
+                boolean titleMatches = currentTitle.contains(expectedTitle);
+                
+                System.out.println("🔍 Page verification - URL: " + currentUrl + " (contains '" + expectedUrl + "': " + urlMatches + ")");
+                System.out.println("🔍 Page verification - Title: " + currentTitle + " (contains '" + expectedTitle + "': " + titleMatches + ")");
+                
+                return urlMatches && titleMatches;
+            });
             return true;
         } catch (Exception e) {
             System.err.println("Page verification failed: " + e.getMessage());
@@ -355,6 +362,32 @@ public class BaseTest {
             System.out.println("📄 Page source captured: " + fileName);
         } catch (Exception e) {
             System.err.println("Failed to capture page source: " + e.getMessage());
+        }
+    }
+
+    // Wait for a Bootstrap modal to close by ID
+    protected void waitForModalToClose(String modalId) {
+        try {
+            wait.until(org.openqa.selenium.support.ui.ExpectedConditions.invisibilityOfElementLocated(org.openqa.selenium.By.id(modalId)));
+        } catch (Exception e) {
+            System.out.println("Note: Modal '" + modalId + "' may already be closed: " + e.getMessage());
+        }
+    }
+
+    // Force close any open Bootstrap modals using JS and wait for none to be visible
+    protected void forceCloseAllModals() {
+        try {
+            ((JavascriptExecutor) driver).executeScript(
+                "document.querySelectorAll('.modal.show').forEach(m=>{m.classList.remove('show');m.style.display='none';});" +
+                "document.querySelectorAll('.modal-backdrop').forEach(b=>b.parentNode.removeChild(b));" +
+                "document.body.classList.remove('modal-open');document.body.style.removeProperty('overflow');document.body.style.removeProperty('padding-right');"
+            );
+        } catch (Exception ignore) {}
+
+        try {
+            wait.until(webDriver -> webDriver.findElements(org.openqa.selenium.By.cssSelector(".modal.show")).isEmpty());
+        } catch (Exception e) {
+            System.out.println("Note: Could not verify all modals closed: " + e.getMessage());
         }
     }
 }

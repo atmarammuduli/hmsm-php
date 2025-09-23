@@ -24,7 +24,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientLogin() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         waitForPageLoad();
         Assert.assertTrue(driver.getCurrentUrl().contains("patient/dashboard.php"), 
@@ -36,7 +36,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientDashboardAccess() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         waitForPageLoad();
         Assert.assertTrue(driver.getCurrentUrl().contains("patient/dashboard.php"), 
@@ -53,7 +53,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientAppointmentAccess() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to appointments page
         navigateTo("/patient/appointments.php");
@@ -69,7 +69,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientMedicalRecordsAccess() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to medical records page
         navigateTo("/patient/medical_records.php");
@@ -85,7 +85,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientProfileAccess() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to profile page
         navigateTo("/profile.php");
@@ -101,7 +101,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientAdminAccessDenied() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Try to access admin dashboard
         navigateTo("/admin/dashboard.php");
@@ -117,7 +117,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientAppointmentBooking() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to appointment booking
         navigateTo("/patient/book_appointment.php");
@@ -133,7 +133,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientBillingInformation() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to billing information
         navigateTo("/patient/billing.php");
@@ -149,7 +149,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientPrescriptionHistory() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to prescription history
         navigateTo("/patient/prescriptions.php");
@@ -165,7 +165,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientLabResults() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to lab results
         navigateTo("/patient/lab_results.php");
@@ -181,7 +181,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientProfileManagement() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to profile management
         navigateTo("/patient/profile.php");
@@ -198,7 +198,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientPayment() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Navigate to payment
         navigateTo("/patient/payment.php");
@@ -214,7 +214,7 @@ public class PatientTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPatientDoctorAccessDenied() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Try to access doctor dashboard
         navigateTo("/doctor/dashboard.php");

@@ -27,7 +27,7 @@ public class AuthenticationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testValidAdminLogin() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Admin dashboard should load after successful login");
@@ -40,7 +40,7 @@ public class AuthenticationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testValidDoctorLogin() {
         loginPage.navigateToLogin();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         
         // Wait for redirect and check URL
         waitForPageLoad();
@@ -53,7 +53,7 @@ public class AuthenticationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testValidPatientLogin() {
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Wait for redirect and check URL
         waitForPageLoad();
@@ -91,7 +91,7 @@ public class AuthenticationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testSQLInjection() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com' OR '1'='1", "admin123");
+        loginPage.login("admin@hospital.com' OR '1'='1", "Hosp1tal@123");
         
         Assert.assertTrue(loginPage.isErrorMessageDisplayed() || loginPage.isOnLoginPage(), 
             "SQL injection attempt should be handled safely");
@@ -102,7 +102,7 @@ public class AuthenticationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testXSSAttack() {
         loginPage.navigateToLogin();
-        loginPage.login("<script>alert('xss')</script>", "admin123");
+        loginPage.login("<script>alert('xss')</script>", "Hosp1tal@123");
         
         // Check that no alert is displayed and input is sanitized
         Assert.assertTrue(loginPage.isOnLoginPage() || loginPage.isErrorMessageDisplayed(), 
@@ -115,7 +115,7 @@ public class AuthenticationTests extends BaseTest {
     public void testLogout() {
         // First login
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Wait for dashboard to load
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 

@@ -16,6 +16,8 @@ $pdo = getDB();
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $ajaxSuccess = true;
+    $ajaxMessage = '';
     if (isset($_POST['action'])) {
         switch ($_POST['action']) {
             case 'add_patient':
@@ -48,7 +50,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Add Patient', "Added patient: $name ($patient_id)");
                     setFlashMessage('success', 'Patient added successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error adding patient: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error adding patient: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -81,7 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Update Patient', "Updated patient: $name ($patient_id)");
                     setFlashMessage('success', 'Patient updated successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error updating patient: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error updating patient: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -104,12 +110,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         setFlashMessage('success', 'Patient deleted successfully!');
                     }
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error deleting patient: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error deleting patient: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
         }
         
-        redirect('patients.php');
+        if (isAjaxRequest()) {
+            jsonResponse(['success' => $ajaxSuccess, 'message' => $ajaxMessage, 'redirect' => 'patients.php']);
+        } else {
+            redirect('patients.php');
+        }
     }
 }
 

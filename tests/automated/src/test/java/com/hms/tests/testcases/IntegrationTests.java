@@ -27,7 +27,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testFileUploadIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Navigate to file upload functionality
@@ -44,7 +44,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testEmailNotificationIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test email notification functionality
@@ -61,7 +61,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testReportGenerationIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test report generation
@@ -78,7 +78,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testDatabaseBackupIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test database backup functionality
@@ -95,7 +95,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPaymentGatewayIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test payment gateway integration
@@ -111,7 +111,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testLaboratorySystemIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         
         // Test laboratory system integration
         navigateTo("/doctor/lab_tests.php");
@@ -127,7 +127,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPharmacySystemIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test pharmacy system integration
@@ -175,7 +175,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testDocumentManagementIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test document management integration
@@ -192,7 +192,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testAuditTrailIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test audit trail integration
@@ -209,7 +209,7 @@ public class IntegrationTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testAPIIntegration() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         // Test API integration

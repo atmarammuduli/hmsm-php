@@ -16,6 +16,8 @@ $pdo = getDB();
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $ajaxSuccess = true;
+    $ajaxMessage = '';
     if (isset($_POST['action'])) {
         switch ($_POST['action']) {
             case 'add_bill':
@@ -45,7 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Add Bill', "Added bill: $bill_id");
                     setFlashMessage('success', 'Bill created successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error creating bill: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error creating bill: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -81,7 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Update Bill', "Updated bill: $bill_id");
                     setFlashMessage('success', 'Bill updated successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error updating bill: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error updating bill: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -120,7 +126,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Add Payment', "Added payment for bill: $bill_id");
                     setFlashMessage('success', 'Payment recorded successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error recording payment: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error recording payment: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
                 
@@ -139,12 +147,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     logActivity($_SESSION['user_id'], 'Delete Bill', "Deleted bill: $bill_id");
                     setFlashMessage('success', 'Bill deleted successfully!');
                 } catch (Exception $e) {
-                    setFlashMessage('error', 'Error deleting bill: ' . $e->getMessage());
+                    $ajaxSuccess = false;
+                    $ajaxMessage = 'Error deleting bill: ' . $e->getMessage();
+                    setFlashMessage('error', $ajaxMessage);
                 }
                 break;
         }
         
-        redirect('billing.php');
+        if (isAjaxRequest()) {
+            jsonResponse(['success' => $ajaxSuccess, 'message' => $ajaxMessage, 'redirect' => 'billing.php']);
+        } else {
+            redirect('billing.php');
+        }
     }
 }
 

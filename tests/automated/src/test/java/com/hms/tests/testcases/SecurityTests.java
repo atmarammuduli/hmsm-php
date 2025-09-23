@@ -28,7 +28,7 @@ public class SecurityTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testSQLInjectionPrevention() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com'; DROP TABLE users; --", "admin123");
+        loginPage.login("admin@hospital.com'; DROP TABLE users; --", "Hosp1tal@123");
         
         // Should either show error or fail login, not execute SQL
         Assert.assertTrue(loginPage.isOnLoginPage() || loginPage.isErrorMessageDisplayed(), 
@@ -40,7 +40,7 @@ public class SecurityTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testXSSPrevention() {
         loginPage.navigateToLogin();
-        loginPage.login("<script>alert('XSS')</script>", "admin123");
+        loginPage.login("<script>alert('XSS')</script>", "Hosp1tal@123");
         
         // Should sanitize input and not execute script
         Assert.assertTrue(loginPage.isOnLoginPage() || loginPage.isErrorMessageDisplayed(), 
@@ -65,7 +65,7 @@ public class SecurityTests extends BaseTest {
     public void testRoleEscalation() {
         // Login as patient
         loginPage.navigateToLogin();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         
         // Try to access admin dashboard
         navigateTo("/admin/dashboard.php");
@@ -84,7 +84,7 @@ public class SecurityTests extends BaseTest {
         
         // Create very long input
         String longInput = "a".repeat(1000);
-        loginPage.login(longInput, "admin123");
+        loginPage.login(longInput, "Hosp1tal@123");
         
         // Should handle long input gracefully
         Assert.assertTrue(loginPage.isOnLoginPage() || loginPage.isErrorMessageDisplayed(), 
@@ -109,7 +109,7 @@ public class SecurityTests extends BaseTest {
     public void testSessionSecurity() {
         // Login first
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         if (adminDashboardPage.isDashboardLoaded()) {
             // Get current URL and try to access it directly

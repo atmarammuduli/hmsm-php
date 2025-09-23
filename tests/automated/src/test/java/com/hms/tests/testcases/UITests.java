@@ -43,7 +43,7 @@ public class UITests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testAdminDashboardUI() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "Admin dashboard should load");
@@ -78,7 +78,7 @@ public class UITests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testNavigationMenu() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         if (adminDashboardPage.isDashboardLoaded()) {
             // Test navigation to different pages
@@ -127,7 +127,7 @@ public class UITests extends BaseTest {
         long startTime = System.currentTimeMillis();
         
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         long endTime = System.currentTimeMillis();
         long loadTime = endTime - startTime;

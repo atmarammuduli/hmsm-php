@@ -29,7 +29,7 @@ public class PerformanceTests extends BaseTest {
         long startTime = System.currentTimeMillis();
         
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         long endTime = System.currentTimeMillis();
         long loginTime = endTime - startTime;
@@ -45,7 +45,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testPageLoadPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test dashboard load time
         long startTime = System.currentTimeMillis();
@@ -62,7 +62,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testDatabaseQueryPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test patient list load time
         long startTime = System.currentTimeMillis();
@@ -80,7 +80,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testSearchPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         adminDashboardPage.clickPatients();
         waitForPageLoad();
         
@@ -99,7 +99,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testReportGenerationPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test report generation performance
         long startTime = System.currentTimeMillis();
@@ -117,7 +117,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testMemoryUsagePerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test memory usage by navigating through multiple pages
         for (int i = 0; i < 5; i++) {
@@ -140,14 +140,14 @@ public class PerformanceTests extends BaseTest {
         // Simulate multiple login attempts
         for (int i = 0; i < 3; i++) {
             loginPage.navigateToLogin();
-            loginPage.login("admin@hospital.com", "admin123");
+            loginPage.login("admin@hospital.com", "Hosp1tal@123");
             waitForPageLoad();
             loginPage.logout();
         }
         
         // Final login should still work
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), 
             "System should handle concurrent users");
     }
@@ -157,7 +157,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testFileUploadPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test file upload performance
         long startTime = System.currentTimeMillis();
@@ -175,7 +175,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testSessionManagementPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test session management by navigating through multiple pages
         long startTime = System.currentTimeMillis();
@@ -199,7 +199,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.MINOR)
     public void testNetworkPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test network performance by making multiple requests
         long startTime = System.currentTimeMillis();
@@ -223,7 +223,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testDatabaseConnectionPerformance() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test database connection performance
         long startTime = System.currentTimeMillis();
@@ -240,7 +240,7 @@ public class PerformanceTests extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testSystemResourceUsage() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test system resource usage by performing various operations
         for (int i = 0; i < 5; i++) {

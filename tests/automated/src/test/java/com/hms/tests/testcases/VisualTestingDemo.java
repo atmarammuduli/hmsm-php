@@ -40,7 +40,7 @@ public class VisualTestingDemo extends BaseTest {
         loginPage.enterEmail("admin@hospital.com");
         takeScreenshot("02_email_entered");
         
-        loginPage.enterPassword("admin123");
+        loginPage.enterPassword("Hosp1tal@123");
         takeScreenshot("03_password_entered");
         
         // Step 3: Click login
@@ -64,7 +64,7 @@ public class VisualTestingDemo extends BaseTest {
     public void testVisualNavigation() {
         // Login first
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         takeScreenshot("01_logged_in");
         
         // Navigate to Patients page
@@ -112,7 +112,7 @@ public class VisualTestingDemo extends BaseTest {
     public void testVisualPatientManagement() {
         // Login as admin
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         takeScreenshot("01_admin_logged_in");
         
         // Navigate to Patients page
@@ -154,19 +154,19 @@ public class VisualTestingDemo extends BaseTest {
         // Test Admin access
         System.out.println("🔍 Testing Admin access...");
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         takeScreenshot("01_admin_access");
         
         // Test Doctor access
         System.out.println("🔍 Testing Doctor access...");
         loginPage.logout();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         takeScreenshot("02_doctor_access");
         
         // Test Patient access
         System.out.println("🔍 Testing Patient access...");
         loginPage.logout();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         takeScreenshot("03_patient_access");
         
         // Test Nurse access
@@ -203,13 +203,13 @@ public class VisualTestingDemo extends BaseTest {
         // Test SQL injection attempt
         System.out.println("🔍 Testing SQL injection attempt...");
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com' OR '1'='1", "admin123");
+        loginPage.login("admin@hospital.com' OR '1'='1", "Hosp1tal@123");
         takeScreenshot("03_sql_injection_attempt");
         
         // Test XSS attempt
         System.out.println("🔍 Testing XSS attempt...");
         loginPage.navigateToLogin();
-        loginPage.login("<script>alert('xss')</script>", "admin123");
+        loginPage.login("<script>alert('xss')</script>", "Hosp1tal@123");
         takeScreenshot("04_xss_attempt");
         
         System.out.println("✅ Visual error handling testing completed successfully!");
@@ -220,7 +220,7 @@ public class VisualTestingDemo extends BaseTest {
     @Severity(SeverityLevel.NORMAL)
     public void testVisualResponsiveDesign() {
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test desktop size
         System.out.println("🔍 Testing desktop size (1920x1080)...");

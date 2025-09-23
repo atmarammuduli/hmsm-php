@@ -43,10 +43,35 @@ function hasRole($role) {
     return isset($_SESSION['role']) && $_SESSION['role'] === $role;
 }
 
+// Detect AJAX request
+function isAjaxRequest() {
+    return (
+        !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest'
+    ) || (
+        isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false
+    );
+}
+
+// JSON response helper
+function jsonResponse($data = [], $statusCode = 200) {
+    if (!headers_sent()) {
+        http_response_code($statusCode);
+        header('Content-Type: application/json');
+    }
+    echo json_encode($data);
+    exit();
+}
+
 // Redirect function
 function redirect($url) {
-    header("Location: $url");
-    exit();
+    if (!headers_sent()) {
+        header("Location: $url");
+        exit();
+    } else {
+        echo "<script>window.location.href='" . addslashes($url) . "';</script>";
+        echo '<noscript><meta http-equiv="refresh" content="0;url=' . htmlspecialchars($url) . '"></noscript>';
+        exit();
+    }
 }
 
 // Flash message system

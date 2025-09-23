@@ -31,7 +31,7 @@ public class E2EWorkflowTests extends BaseTest {
     public void testCompletePatientWorkflow() {
         // Step 1: Admin registers new patient
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         Assert.assertTrue(adminDashboardPage.isDashboardLoaded(), "Admin should be logged in");
         
         adminDashboardPage.clickPatients();
@@ -57,7 +57,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 3: Doctor consultation
         loginPage.logout();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         navigateTo("/doctor/dashboard.php");
         waitForPageLoad();
         
@@ -69,7 +69,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 5: Patient self-service
         loginPage.logout();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         navigateTo("/patient/dashboard.php");
         waitForPageLoad();
         
@@ -93,7 +93,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 3: Doctor emergency consultation
         loginPage.logout();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         navigateTo("/doctor/dashboard.php");
         waitForPageLoad();
         
@@ -123,7 +123,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 3: Doctor consultation
         loginPage.logout();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         navigateTo("/doctor/dashboard.php");
         waitForPageLoad();
         
@@ -142,7 +142,7 @@ public class E2EWorkflowTests extends BaseTest {
     public void testBillingAndPaymentWorkflow() {
         // Step 1: Admin generates bill
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         navigateTo("/admin/billing.php");
         waitForPageLoad();
         
@@ -154,7 +154,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 3: Patient views billing
         loginPage.logout();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         navigateTo("/patient/billing.php");
         waitForPageLoad();
         
@@ -169,19 +169,19 @@ public class E2EWorkflowTests extends BaseTest {
     public void testPrescriptionToPharmacyWorkflow() {
         // Step 1: Doctor prescribes medication
         loginPage.navigateToLogin();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         navigateTo("/doctor/prescriptions.php");
         waitForPageLoad();
         
         // Step 2: Pharmacy processes prescription
         loginPage.logout();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         navigateTo("/admin/pharmacy.php");
         waitForPageLoad();
         
         // Step 3: Patient collects medication
         loginPage.logout();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         navigateTo("/patient/medications.php");
         waitForPageLoad();
         
@@ -196,7 +196,7 @@ public class E2EWorkflowTests extends BaseTest {
     public void testMultiRoleCollaborationWorkflow() {
         // Step 1: Admin manages system
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         navigateTo("/admin/dashboard.php");
         waitForPageLoad();
         
@@ -208,7 +208,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 3: Doctor provides care
         loginPage.logout();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         navigateTo("/doctor/dashboard.php");
         waitForPageLoad();
         
@@ -220,7 +220,7 @@ public class E2EWorkflowTests extends BaseTest {
         
         // Step 5: Patient accesses services
         loginPage.logout();
-        loginPage.login("patient@hospital.com", "patient123");
+        loginPage.login("patient@hospital.com", "Hosp1tal@123");
         navigateTo("/patient/dashboard.php");
         waitForPageLoad();
         
@@ -234,13 +234,13 @@ public class E2EWorkflowTests extends BaseTest {
     public void testDataFlowBetweenModulesWorkflow() {
         // Step 1: Create data in admin module
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         adminDashboardPage.clickPatients();
         Assert.assertTrue(patientsPage.isPageLoaded(), "Patients page should load");
         
         // Step 2: Access data in doctor module
         loginPage.logout();
-        loginPage.login("doctor@hospital.com", "doctor123");
+        loginPage.login("doctor@hospital.com", "Hosp1tal@123");
         navigateTo("/doctor/patients.php");
         waitForPageLoad();
         
@@ -267,7 +267,7 @@ public class E2EWorkflowTests extends BaseTest {
     public void testSystemIntegrationWorkflow() {
         // Test various system integrations
         loginPage.navigateToLogin();
-        loginPage.login("admin@hospital.com", "admin123");
+        loginPage.login("admin@hospital.com", "Hosp1tal@123");
         
         // Test file upload integration
         navigateTo("/admin/patients.php");
